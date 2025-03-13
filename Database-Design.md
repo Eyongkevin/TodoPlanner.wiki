@@ -46,15 +46,56 @@ A project is an individual or collaborative initiative that is carefully planned
 - A project is considered complete if all the sub-projects created under the project are done.
 - A project can be divided into various parts called `sub-project`, like; frontend, backend, database, security, marketing, etc.
 
+```md
+### Fields
+- name: `str`
+- user_id: `User`
+- description: `NULL Text`
+- created_at: `Timestamp`
+- modified_at: `Timestamp`
+- start_date: `NULL Timestamp`
+- end_date: `NULL Timestamp`
+```
+
+##### Project Link
+Here, we keep links associated with the project like Github repo, and other resources.
+- For now, documents and images can be kept in google drive and the link inserted into the `project Link` table.
+
+```md
+### Fields
+- name: `str`
+- url: `url`
+- project_id: `NULL GenericForeignKey[Project, Sub-project, Global]`
+```
+
 ##### Sub-project
 A sub-project is a part of a project and aim at grouping related tasks of the project into smaller groups.
 - A user can create as many sub-projects as possible
 - A sub-project is considered complete if all the tasks created under it are done.
 
+```md
+### Fields
+- name: `str`
+- project_id: `Project`
+- description: `NULL Text`
+- created_at: `Timestamp`
+- modified_at: `Timestamp`
+- start_date: `NULL Timestamp`
+- end_date: `NULL Timestamp`
+```
+
 ##### Tasks
 A task is the smallest entity of a project.
 - A task may be created under a sub-project or a project(that is, belong to no sub-project)
 - A task can have key results formatted such that the QA engineer can verify if a task was effectively completed.
+
+```md
+### Fields
+- title: `str`
+- description: `NULL Timestamp`
+- mood: `Mood`
+- labels: `NULL Label[]`
+```
 
 ###### Task mood
 A task will belong to one of the following moods by default.
@@ -69,10 +110,28 @@ A task will belong to one of the following moods by default.
 The mood can be modified as follows
 - A mood can be deleted(all task in the deleted mood will be moved to the `Tasks` mood
 - A mood can be added with a custom `name` and short `description`. This should be done either at the sub-project, project or global level.
+- The field `belong_to` will be either the id of the project or sub-project. If null, then it's global to the user.
 
+```md
+### Fields
+- name: `str`
+- description: `NULL Text`
+- user_id: `NULL User`
+- belong_to: `NULL GenericForeignKey[Project, Sub-project, Global]`
+- belong_to_text: `NULL ENUM(project, subproject, global`
+```
 ###### Task Label
 A task can be labeled so that they are easily grouped and identified
 - A task can have at most 5 labels.
+
+```md
+### Fields
+- name: `str`
+- description: `NULL Text`
+- user_id: `NULL User`
+- belong_to: `NULL GenericForeignKey[Project, Sub-project, Global]`
+- belong_to_text: `NULL ENUM(project, subproject, global`
+```
 
 ###### Task Key result
 This is an entity that the QA can draft to ensure proper manual testing. When a task is marked as `Testing` for example, the QA engineer can step in and do the manual test based on the drafted key results.
