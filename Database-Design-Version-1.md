@@ -135,3 +135,9 @@ A task can be labeled so that they are easily grouped and identified
 
 ###### Task Key result
 This is an entity that the QA can draft to ensure proper manual testing. When a task is marked as `Testing` for example, the QA engineer can step in and do the manual test based on the drafted key results.
+
+
+## UML
+
+### Use Case Diagrams
+<img width="1345" alt="useCaseTodoPlanner" src="https://github.com/user-attachments/assets/31f9d121-49d1-4abb-83b9-88bc7faf88b7" />
