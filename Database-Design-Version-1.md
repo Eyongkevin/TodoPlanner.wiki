@@ -10,6 +10,9 @@ The purpose of the TodoPlanner database is to maintain task planning data and to
 - Maintain user's projects
 - Maintain project's sub-projects
 - Maintain sub-project's todo plannings(tasks)
+- Maintain task's mood
+- Maintain task's sub-tasks
+- maintain labels
 - Maintain project's collaborators. 
 
 ### Database Analysis
