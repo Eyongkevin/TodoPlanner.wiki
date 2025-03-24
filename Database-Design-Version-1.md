@@ -60,15 +60,16 @@ A project is an individual or collaborative initiative that is carefully planned
 - end_date: `NULL Timestamp`
 ```
 
-##### Project Link
-Here, we keep links associated with the project like Github repo, and other resources.
-- For now, documents and images can be kept in google drive and the link inserted into the `project Link` table.
+##### Link
+Here, we keep links associated with the project or sub-projects or task like Github repo, and other resources.
+- For now, documents and images can be kept in google drive and the link inserted into the `Link` table.
 
 ```md
 ### Fields
 - name: `str`
 - url: `url`
-- project_id: `NULL GenericForeignKey[Project, Sub-project, Global]`
+- user_id: `User`
+- source_id: `NULL GenericForeignKey[Project, Sub-project, Global]`
 ```
 
 ##### Sub-project
@@ -100,6 +101,11 @@ A task is the smallest entity of a project.
 - labels: `NULL Label[]`
 ```
 
+###### Sub-Task
+A subtask is the smallest unit that makes up a Task.
+- Subtasks are created at the Task level.
+- A task can have as many subtasks as possible.
+
 ###### Task mood
 A task will belong to one of the following moods by default.
 - **Tasks**: All tasks to be done but not yet started working on.
@@ -112,20 +118,18 @@ A task will belong to one of the following moods by default.
 
 The mood can be modified as follows
 - A mood can be deleted(all task in the deleted mood will be moved to the `Tasks` mood
-- A mood can be added with a custom `name` and short `description`. This should be done either at the sub-project, project or global level.
-- The field `belong_to` will be either the id of the project or sub-project. If null, then it's global to the user.
+- A mood can be added with a custom `name` and short `description`. This should be done only at the global level.
 
 ```md
 ### Fields
 - name: `str`
 - description: `NULL Text`
 - user_id: `NULL User`
-- belong_to: `NULL GenericForeignKey[Project, Sub-project, Global]`
-- belong_to_text: `NULL ENUM(project, subproject, global`
 ```
 ###### Task Label
 A task can be labeled so that they are easily grouped and identified
 - A task can have at most 5 labels.
+- Labels are created only at the global level.
 
 ```md
 ### Fields
@@ -143,4 +147,5 @@ This is an entity that the QA can draft to ensure proper manual testing. When a 
 ## UML
 
 ### Use Case Diagrams
-<img width="1345" alt="useCaseTodoPlanner" src="https://github.com/user-attachments/assets/31f9d121-49d1-4abb-83b9-88bc7faf88b7" />
+![useCaseTodoPlanner](https://github.com/user-attachments/assets/b44e9843-0195-40e5-8080-d026d95e490c)
+
