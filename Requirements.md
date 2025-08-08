@@ -286,3 +286,6 @@ ___
 
 
 ## Use Case Diagram
+
+![useCase](https://github.com/user-attachments/assets/9069ad61-77e2-42c8-bc19-bf8b33bd3f07)
+
