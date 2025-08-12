@@ -3,17 +3,16 @@
 This wiki page lays down the database design process of the TodoPlanner.
 
 ### Mission Statement
-The purpose of the TodoPlanner database is to maintain task planning data and to supply information to support efficient and effective task plannings and management.
+#### Statement 1
+The purpose of the TodoPlanner database is to store project planning data and provide information that supports efficient and effective project planning and execution.
+#### Statement 2
+The purpose of the TodoPlanner database is to maintain the data that we need to support the efficient and effective planning and execution of projects.
 
 ### Mission Objectives
-- Maintain user's information
-- Maintain user's projects
-- Maintain project's sub-projects
-- Maintain sub-project's todo plannings(tasks)
-- Maintain task's mood
-- Maintain task's sub-tasks
-- maintain labels
-- Maintain project's collaborators. 
+- Maintain user information
+- Maintain projects planning
+- Keep track of project execution
+
 
 ### Database Analysis
 Here, we will analyze the [old system](https://github.com/Eyongkevin/Todo-App---PERN-Stack) and other existing systems in order to develop the new database.
